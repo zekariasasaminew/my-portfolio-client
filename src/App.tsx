@@ -9,6 +9,7 @@ const Notes = lazy(() => import("./pages/Notes"));
 const NotesDetail = lazy(() => import("./pages/NotesDetail"));
 const EYInternship = lazy(() => import("./pages/EYInternship"));
 const DeereFarewell = lazy(() => import("./pages/DeereFarewell"));
+const PersonalNote = lazy(() => import("./pages/PersonalNote"));
 const Connect = lazy(() => import("./pages/Connect"));
 const PactPost = lazy(() => import("./pages/PactPost"));
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -75,6 +76,7 @@ function App() {
               <Route path="/notes/:id" element={<NotesDetail />} />
               <Route path="/ey-internship" element={<EYInternship />} />
               <Route path="/deere" element={<DeereFarewell />} />
+              <Route path="/n/:token" element={<PersonalNote />} />
               <Route path="/blog/pact" element={<PactPost />} />
               <Route path="/connect" element={<Connect />} />
               <Route path="*" element={<NotFound />} />

@@ -8,6 +8,8 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
+    "notes": "node scripts/notes.ts",
+    "notes:replies": "node scripts/notes-replies.ts",
     "vercel-build": "npm ci && npm run build"
   },
   "dependencies": {

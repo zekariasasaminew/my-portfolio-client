@@ -8,3 +8,6 @@ dist/
 # environment variables
 .env*
 .vercel
+
+# private note content and tokens (public repo)
+notes.private.json

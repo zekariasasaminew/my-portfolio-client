@@ -8,6 +8,19 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    },
+    {
+      "source": "/n/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
     }
   ],
   "rewrites": [
@@ -34,6 +47,14 @@
     {
       "source": "/ey-internship",
       "destination": "/ey-internship/index.html"
+    },
+    {
+      "source": "/deere",
+      "destination": "/deere/index.html"
+    },
+    {
+      "source": "/n/:token",
+      "destination": "/n/index.html"
     }
   ],
   "trailingSlash": false
