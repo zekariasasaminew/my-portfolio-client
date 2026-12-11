@@ -15,19 +15,11 @@ const workItems: { label: string; text: string }[] = [
   },
   {
     label: "Testing",
-    text: "Advocated for test-driven development and smaller, more frequent changes. I also worked on improving our automated testing practices.",
-  },
-  {
-    label: "End-to-end testing",
-    text: "Added browser-based tests to catch issues before they reached production.",
-  },
-  {
-    label: "Code coverage",
-    text: "Helped increase test coverage on one of our applications from roughly 50% to significantly higher coverage.",
+    text: "Advocated for test-driven development and smaller, more frequent changes, and helped strengthen our automated tests, including browser-based end-to-end tests.",
   },
   {
     label: "Observability and automation",
-    text: "Built tooling to connect production alerts with the code changes that might have caused them, making it easier to investigate issues.",
+    text: "Worked on tooling that makes production issues easier to investigate.",
   },
 ];
 
