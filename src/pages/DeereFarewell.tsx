@@ -2,29 +2,50 @@ import { Box, Typography } from "@mui/material";
 import {
   ContactBlock,
   FarewellLayout,
-  PageFooter,
   Photo,
   Section,
   SectionDivider,
 } from "../components/farewell/Farewell";
 import { useFarewellStyles } from "../components/farewell/useFarewellStyles";
 
-const workItems: string[] = [
-  "Helped the team start using AI coding agents in daily work, and shared how I use them so others could pick it up",
-  "Pushed for writing tests first and merging small changes often",
-  "Added browser tests that check the app the way a user would before a release goes out",
-  "Raised test coverage on a product our team owns from about half the code to most of it",
-  "Built tooling that traces a production alert back to the change that caused it",
+const workItems: { label: string; text: string }[] = [
+  {
+    label: "AI-assisted development",
+    text: "Introduced AI coding agents into some of our development workflows and shared what I was learning with the team. I spent a lot of time experimenting with agent workflows, especially around making them more reliable and useful for everyday engineering tasks.",
+  },
+  {
+    label: "Testing",
+    text: "Advocated for test-driven development and smaller, more frequent changes. I also worked on improving our automated testing practices.",
+  },
+  {
+    label: "End-to-end testing",
+    text: "Added browser-based tests to catch issues before they reached production.",
+  },
+  {
+    label: "Code coverage",
+    text: "Helped increase test coverage on one of our applications from roughly 50% to significantly higher coverage.",
+  },
+  {
+    label: "Observability and automation",
+    text: "Built tooling to connect production alerts with the code changes that might have caused them, making it easier to investigate issues.",
+  },
 ];
 
-const lessons: string[] = [
-  "Being part-time taught me to leave work in a state someone else could pick up. I was in and out around classes, so every change had to be small, tested, and explained well enough that the team didn't need me in the room.",
-  "Working on software people depend on changed what done means to me. A pull request isn't done when it works on my machine. It's done when the next person can trust it. That's where my push for tests came from.",
-  "Bringing AI agents onto a real team was different from using them on side projects. They only helped once we agreed on how to check their work, so tests and agents ended up being the same conversation.",
+const lookingBack: string[] = [
+  "One of the biggest things I learned is that writing code is only a small part of being a software engineer. When I first started, I was mostly focused on getting things working. Over time, I started paying more attention to whether the code was maintainable, whether we had enough tests, and whether someone else could easily understand what I'd changed.",
+  "I also became really interested in how AI could change the way we build software. I spent a lot of time experimenting with coding agents, building workflows around them, and figuring out where they actually help versus where they create more work.",
+  "And being a part-time engineer while going to school taught me a lot about communication. I wasn't always around, so I had to get better at documenting my work, keeping changes manageable, and making sure someone else could pick things up when I wasn't there.",
+  "I'm still figuring a lot of this out, but I definitely approach engineering differently than I did two years ago.",
+];
+
+const people: string[] = [
+  "This is probably the part I'll miss the most. I got to work with some really great people across both Operations and Workforce. People who took the time to explain things, review my code, answer my questions, and include me in conversations even when I was still figuring out what everyone was talking about.",
+  "I'm especially grateful to the engineers who helped me get started and made time for me along the way. I came in as a student trying to get some experience, and I'm leaving with a much better understanding of the kind of engineer I want to become.",
 ];
 
 const DeereFarewell = () => {
   const { accent, proseSx } = useFarewellStyles();
+  const paragraphSx = { ...proseSx, mb: 2.5 };
 
   return (
     <FarewellLayout>
@@ -39,7 +60,7 @@ const DeereFarewell = () => {
             mb: 1.5,
           }}
         >
-          Software Engineering · Operations and Workforce · Two years
+          Software Engineering · Operations & Workforce · 2024–2026
         </Typography>
         <Typography
           component="h1"
@@ -54,12 +75,21 @@ const DeereFarewell = () => {
         >
           Two Years at John Deere
         </Typography>
+        <Typography component="p" variant="body1" sx={paragraphSx}>
+          I joined John Deere as a part-time student software engineer while
+          studying computer science at Augustana College. What started as an
+          opportunity to gain some real-world experience turned into almost
+          two years of working with engineers I learned a ton from.
+        </Typography>
+        <Typography component="p" variant="body1" sx={paragraphSx}>
+          I started on the Operations team and later moved to Workforce. Along
+          the way, I got to work on production applications, contribute to
+          engineering decisions, experiment with new tools, and see what it
+          actually takes to maintain software beyond just writing code.
+        </Typography>
         <Typography component="p" variant="body1" sx={proseSx}>
-          I spent two years at John Deere as a part-time student software
-          engineer while finishing school. I started on the Operations team,
-          moved to Workforce, and I'm leaving right as the two teams merge into
-          one. That felt like the right ending: the two groups I learned from
-          becoming one team.
+          I'm wrapping up my time here as the two teams come together, which
+          is pretty cool considering I've had the chance to work with both.
         </Typography>
 
         <Photo
@@ -71,27 +101,36 @@ const DeereFarewell = () => {
 
       <SectionDivider />
 
-      <Section
-        title="What I Worked On"
-        subtitle="Mostly the parts of shipping software that make the next change safer."
-      >
+      <Section title="What I Worked On">
+        <Typography component="p" variant="body1" sx={paragraphSx}>
+          A few things I got to work on during my time here:
+        </Typography>
         <Box
           component="ul"
-          sx={{ ...proseSx, m: 0, pl: 3, display: "flex", flexDirection: "column", gap: 1.5 }}
+          sx={{ ...proseSx, m: 0, mb: 2.5, pl: 3, display: "flex", flexDirection: "column", gap: 1.5 }}
         >
-          {workItems.map((item) => (
-            <Typography key={item} component="li" variant="body1" sx={proseSx}>
-              {item}
+          {workItems.map(({ label, text }) => (
+            <Typography key={label} component="li" variant="body1" sx={proseSx}>
+              <Box component="strong" sx={{ fontWeight: 600 }}>
+                {label}:
+              </Box>{" "}
+              {text}
             </Typography>
           ))}
         </Box>
+        <Typography component="p" variant="body1" sx={proseSx}>
+          There was plenty of other day-to-day engineering work too: fixing
+          bugs, reviewing PRs, debugging things that worked locally but somehow
+          broke elsewhere, and figuring out code I hadn't written. Honestly, a
+          lot of my learning happened in those moments.
+        </Typography>
       </Section>
 
       <SectionDivider />
 
-      <Section title="What Two Years Taught Me" subtitle="A few things I'll take with me.">
-        {lessons.map((paragraph) => (
-          <Typography key={paragraph} component="p" variant="body1" sx={{ ...proseSx, mb: 2.5 }}>
+      <Section title="Looking Back">
+        {lookingBack.map((paragraph) => (
+          <Typography key={paragraph} component="p" variant="body1" sx={paragraphSx}>
             {paragraph}
           </Typography>
         ))}
@@ -99,13 +138,12 @@ const DeereFarewell = () => {
 
       <SectionDivider />
 
-      <Section title="People I'm Grateful For" subtitle="The part I'll remember longest.">
-        <Typography component="p" variant="body1" sx={proseSx}>
-          Thank you to the Operations and Workforce teams for reviewing my
-          code, answering my questions, and treating a part-time student like
-          a full member of the team. Two years is long enough for coworkers to
-          become people you look forward to seeing.
-        </Typography>
+      <Section title="The People">
+        {people.map((paragraph) => (
+          <Typography key={paragraph} component="p" variant="body1" sx={paragraphSx}>
+            {paragraph}
+          </Typography>
+        ))}
       </Section>
 
       <SectionDivider />
@@ -116,15 +154,11 @@ const DeereFarewell = () => {
           variant="body1"
           sx={{ ...proseSx, fontSize: "1.1rem", fontWeight: 500 }}
         >
-          If we worked together, thank you. Let's stay in touch.
+          To everyone I worked with at Deere, thank you. I learned a lot from
+          you, and I hope we stay in touch.
         </Typography>
         <ContactBlock />
       </Box>
-
-      <PageFooter>
-        About this page: no internal systems, screenshots, or numbers. Just
-        what the two years were like.
-      </PageFooter>
     </FarewellLayout>
   );
 };

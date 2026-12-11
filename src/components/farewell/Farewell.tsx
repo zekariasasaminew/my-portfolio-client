@@ -167,14 +167,3 @@ export const ContactBlock = () => {
     </Box>
   );
 };
-
-export const PageFooter = ({ children }: { children: ReactNode }) => {
-  const { theme, hairline } = useFarewellStyles();
-  return (
-    <Box component="footer" sx={{ pt: 3, borderTop: `1px solid ${hairline}` }}>
-      <Typography component="p" variant="body2" sx={{ color: theme.palette.text.secondary, opacity: 0.85 }}>
-        {children}
-      </Typography>
-    </Box>
-  );
-};
