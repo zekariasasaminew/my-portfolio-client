@@ -8,7 +8,6 @@ import {
   buildLayout,
   growCluster,
   pick,
-  tilesAround,
   type CellZone,
   type Layout,
   type Tile,
@@ -18,13 +17,8 @@ const TEXT_MARGIN_PX = 8;
 const BLOCKER_REFRESH_MS = 250;
 const CARD_EVERY_MS = 15000;
 const CARD_EVERY_JITTER_MS = 10000;
-const CARD_COOLDOWN_MS = 9000;
-const CARD_ON_MOVE_CHANCE = 0.3;
 const AMBIENT_EVERY_MS = 2400;
 const AMBIENT_JITTER_MS = 2400;
-const BLIP_EVERY_MS = 2200;
-const BLIP_JITTER_MS = 2000;
-const TRAIL_MS = 300;
 
 interface Timed {
   id: number;
@@ -80,21 +74,11 @@ const PixelGrid = ({ contentRef }: Props) => {
     let blockers: DocRect[] = [];
     const elements = new Map<number, HTMLElement>();
     let active = new Set<number>();
-    let pointer = { x: 0, y: 0, inside: false };
-    let lastPointer = { x: 0, y: 0 };
-    let lingering: Timed[] = [];
     let ambient: Timed[] = [];
-    let previousCursorIds = new Set<number>();
-    let relayoutPending = false;
     let refreshTimer = 0;
-    let idleTimer = 0;
-    let relayoutTimer = 0;
-    let blipTimer = 0;
     let ambientTimer = 0;
     let blockerTimer = 0;
     let cardTimer = 0;
-    let lastCardAt = performance.now();
-    let pointerResting = true;
     let lastBlockerRefresh = 0;
 
     const gridSize = () => ({
@@ -190,35 +174,9 @@ const PixelGrid = ({ contentRef }: Props) => {
 
     const update = () => {
       const now = performance.now();
-      let cursorIds: number[] = [];
-      if (layout && pointer.inside && layout.cols && layout.rows) {
-        const base = layer.getBoundingClientRect();
-        const x = pointer.x - base.left;
-        const y = pointer.y - base.top;
-        if (x >= 0 && y >= 0 && x < base.width && y < base.height) {
-          const col = Math.min(layout.cols - 1, Math.floor(x / CELL_PX));
-          const row = Math.min(layout.rows - 1, Math.floor(y / CELL_PX));
-          cursorIds = tilesAround(layout, col, row);
-        }
-      }
       const zones = liveZones();
-      cursorIds = cursorIds.filter((id) => isClear(id, zones));
-      const cursorSet = new Set(cursorIds);
-
-      lingering = lingering.filter(
-        (t) => t.until > now && !cursorSet.has(t.id) && isClear(t.id, zones),
-      );
-      for (const id of previousCursorIds)
-        if (!cursorSet.has(id) && isClear(id, zones))
-          lingering.push({ id, until: now + TRAIL_MS });
-      previousCursorIds = cursorSet;
-
-      const ids = [...cursorIds];
+      const ids: number[] = [];
       let nextExpiry = Infinity;
-      for (const t of lingering) {
-        ids.push(t.id);
-        nextExpiry = Math.min(nextExpiry, t.until);
-      }
       ambient = ambient.filter((t) => t.until > now && isClear(t.id, zones));
       for (const t of ambient) {
         ids.push(t.id);
@@ -238,11 +196,8 @@ const PixelGrid = ({ contentRef }: Props) => {
       const { cols, rows } = gridSize();
       blocked = maskFor(cols, rows);
       layout = buildLayout(cols, rows, blocked, palette);
-      lingering = [];
       ambient = [];
-      previousCursorIds = new Set();
       window.clearTimeout(refreshTimer);
-      relayoutPending = false;
       setActive(new Set());
       update();
     };
@@ -279,7 +234,7 @@ const PixelGrid = ({ contentRef }: Props) => {
       ambientTimer = window.setTimeout(
         () => {
           if (!canRunAmbient()) return;
-          if (!relayoutPending && layout && layout.tiles.length > 0) {
+          if (layout && layout.tiles.length > 0) {
             const zones = liveZones();
             const candidates = layout.tiles.filter(
               (t) => !active.has(t.id) && isOnScreen(t) && isClear(t.id, zones),
@@ -323,49 +278,6 @@ const PixelGrid = ({ contentRef }: Props) => {
     const syncAmbient = () =>
       canRunAmbient() ? scheduleAmbient() : window.clearTimeout(ambientTimer);
 
-    const scheduleBlip = () => {
-      window.clearTimeout(blipTimer);
-      blipTimer = window.setTimeout(
-        blip,
-        BLIP_EVERY_MS + BLIP_JITTER_MS * Math.random(),
-      );
-    };
-
-    const scheduleRelayout = (resumeBlips: boolean) => {
-      window.clearTimeout(relayoutTimer);
-      relayoutPending = true;
-      const now = performance.now();
-      let delay = 520;
-      for (const t of ambient) delay = Math.max(delay, t.until - now + 50);
-      relayoutTimer = window.setTimeout(() => {
-        relayout();
-        if (resumeBlips) scheduleBlip();
-        syncAmbient();
-      }, delay);
-    };
-
-    function blip() {
-      const angle = Math.random() * Math.PI * 2;
-      const dist = 24 * Math.random();
-      pointer = {
-        x: lastPointer.x + Math.cos(angle) * dist,
-        y: lastPointer.y + Math.sin(angle) * dist,
-        inside: true,
-      };
-      update();
-      blipTimer = window.setTimeout(() => {
-        pointer.inside = false;
-        update();
-        scheduleRelayout(true);
-      }, 300);
-    }
-
-    const pointerExit = (resumeBlips: boolean) => {
-      pointer.inside = false;
-      update();
-      scheduleRelayout(resumeBlips);
-    };
-
     const scheduleCard = () => {
       window.clearTimeout(cardTimer);
       cardTimer = window.setTimeout(
@@ -374,53 +286,9 @@ const PixelGrid = ({ contentRef }: Props) => {
       );
     };
 
-    const showCard = (near?: { x: number; y: number }) => {
-      lastCardAt = performance.now();
-      setCardTrigger((t) => ({ count: t.count + 1, near }));
+    const showCard = () => {
+      setCardTrigger((t) => ({ count: t.count + 1 }));
       scheduleCard();
-    };
-
-    let pointerOnPage = false;
-    const leavePage = () => {
-      pointerResting = true;
-      if (!pointerOnPage) return;
-      pointerOnPage = false;
-      window.clearTimeout(idleTimer);
-      window.clearTimeout(blipTimer);
-      pointerExit(false);
-    };
-
-    const onPointerMove = (e: PointerEvent) => {
-      if (e.pointerType === "touch") return;
-      if (
-        Math.abs(e.clientX - lastPointer.x) < 1 &&
-        Math.abs(e.clientY - lastPointer.y) < 1
-      )
-        return;
-      pointerOnPage = true;
-      if (pointerResting) {
-        pointerResting = false;
-        if (
-          performance.now() - lastCardAt >= CARD_COOLDOWN_MS &&
-          Math.random() < CARD_ON_MOVE_CHANCE
-        )
-          showCard({ x: e.clientX, y: e.clientY });
-      }
-      lastPointer = { x: e.clientX, y: e.clientY };
-      pointer = { ...lastPointer, inside: true };
-      window.clearTimeout(relayoutTimer);
-      relayoutPending = false;
-      window.clearTimeout(blipTimer);
-      update();
-      window.clearTimeout(idleTimer);
-      idleTimer = window.setTimeout(() => {
-        pointerResting = true;
-        pointerExit(true);
-      }, 600);
-    };
-
-    const onWindowMouseOut = (e: MouseEvent) => {
-      if (!e.relatedTarget) leavePage();
     };
 
     const sizeObserver = new ResizeObserver(scheduleBlockerRefresh);
@@ -439,8 +307,6 @@ const PixelGrid = ({ contentRef }: Props) => {
       attributes: true,
       attributeFilter: ["style", "class"],
     });
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-    window.addEventListener("mouseout", onWindowMouseOut);
     document.addEventListener("visibilitychange", syncAmbient);
     document.fonts?.ready.then(scheduleBlockerRefresh);
     syncAmbient();
@@ -449,17 +315,12 @@ const PixelGrid = ({ contentRef }: Props) => {
     return () => {
       [
         refreshTimer,
-        idleTimer,
-        relayoutTimer,
-        blipTimer,
         ambientTimer,
         blockerTimer,
         cardTimer,
       ].forEach((t) => window.clearTimeout(t));
       sizeObserver.disconnect();
       mutationObserver.disconnect();
-      window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("mouseout", onWindowMouseOut);
       document.removeEventListener("visibilitychange", syncAmbient);
       elements.forEach((el) => el.remove());
     };
