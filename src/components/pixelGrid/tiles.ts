@@ -1,6 +1,4 @@
 export const CELL_PX = 16;
-/** Cells from the cursor to the edge of the tile blob it reveals. */
-const REVEAL_RADIUS = 4;
 
 export type TileSize = 1 | 3 | 6;
 type Category = "brand" | "colour" | "glyph" | "pattern" | "grey";
@@ -336,52 +334,6 @@ export function buildLayout(
     }
   }
   return { cols, rows, tiles, cellToTile };
-}
-
-function cellNoise(col: number, row: number): number {
-  let n = (0x165667b1 * col + 0x27d4eb2f * row) | 0;
-  n = Math.imul(n ^ (n >>> 13), 0x4bf19f61);
-  n ^= n >>> 16;
-  return ((n >>> 0) / 0x100000000) * 2 - 1;
-}
-
-/** Tile ids inside the wobbly blob the cursor reveals around (col, row). */
-export function tilesAround(
-  layout: Layout,
-  col: number,
-  row: number,
-): number[] {
-  const found: number[] = [];
-  const seen = new Set<number>();
-  for (
-    let r = Math.max(0, row - 9);
-    r <= Math.min(layout.rows - 1, row + 9);
-    r += 1
-  ) {
-    for (
-      let c = Math.max(0, col - 9);
-      c <= Math.min(layout.cols - 1, col + 9);
-      c += 1
-    ) {
-      const id = layout.cellToTile[r * layout.cols + c];
-      if (id < 0 || seen.has(id)) continue;
-      const tile = layout.tiles[id];
-      const dx = tile.col + (tile.size - 1) / 2 - col;
-      const dy = tile.row + (tile.size - 1) / 2 - row;
-      const angle = Math.atan2(dy, dx);
-      const radius =
-        REVEAL_RADIUS +
-        0.55 * Math.sin(3 * angle) +
-        0.32 * Math.cos(5 * angle + 0.6) +
-        0.28 * cellNoise(tile.col, tile.row) -
-        (tile.size - 1) * 0.3;
-      if (dx * dx + dy * dy <= radius * radius) {
-        seen.add(id);
-        found.push(id);
-      }
-    }
-  }
-  return found;
 }
 
 function neighbours(layout: Layout, id: number): number[] {

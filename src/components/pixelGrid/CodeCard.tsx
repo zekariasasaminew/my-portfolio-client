@@ -53,7 +53,6 @@ const SNIPPETS: Snippet[] = [
 ];
 
 const FIRST_SPOT = { x: 0.766, y: 0.21 };
-const NEAR_RADIUS = 320;
 const AVOID_MARGIN = 24;
 const ROW_STAGGER_MS = 220;
 const ROW_GROW_MS = 240;
@@ -80,8 +79,6 @@ type Phase = "idle" | "run" | "fade";
 
 export interface CardTrigger {
   count: number;
-  /** Viewport point to place the card near, e.g. the cursor. */
-  near?: { x: number; y: number };
 }
 
 interface Props {
@@ -160,21 +157,11 @@ const CodeCard = ({ trigger, layerRef, contentRef }: Props) => {
         x: clamp(vw * FIRST_SPOT.x + w / 2, minX, maxX),
         y: clamp(vh * FIRST_SPOT.y + h / 2, minY, maxY),
       });
-    if (trigger.near)
-      for (let i = 0; i < 40; i += 1) {
-        const angle = Math.random() * Math.PI * 2;
-        const dist = NEAR_RADIUS * Math.sqrt(Math.random());
-        candidates.push({
-          x: clamp(trigger.near.x + Math.cos(angle) * dist, minX, maxX),
-          y: clamp(trigger.near.y + Math.sin(angle) * dist, minY, maxY),
-        });
-      }
-    if (!trigger.near || plays.current === 0)
-      for (let i = 0; i < 60; i += 1)
-        candidates.push({
-          x: minX + Math.random() * Math.max(0, maxX - minX),
-          y: minY + Math.random() * Math.max(0, maxY - minY),
-        });
+    for (let i = 0; i < 60; i += 1)
+      candidates.push({
+        x: minX + Math.random() * Math.max(0, maxX - minX),
+        y: minY + Math.random() * Math.max(0, maxY - minY),
+      });
     plays.current += 1;
 
     const free = candidates.find((c) => isFree(c.x, c.y));
