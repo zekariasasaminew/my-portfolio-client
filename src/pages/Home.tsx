@@ -247,6 +247,10 @@ const Home = () => {
             The EY Story
           </Link>
           {" · "}
+          <Link href="/deere" sx={{ color: "inherit" }}>
+            The Deere Story
+          </Link>
+          {" · "}
           <Link href="/blog/pact" sx={{ color: "inherit" }}>
             Building pact
           </Link>
