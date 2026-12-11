@@ -14,6 +14,7 @@ interface RouteMeta {
   description: string
   image: string
   type: 'website' | 'article'
+  noindex?: boolean
 }
 
 const ROUTE_META: RouteMeta[] = [
@@ -47,6 +48,22 @@ const ROUTE_META: RouteMeta[] = [
     image: '/images/og.png',
     type: 'article',
   },
+  {
+    path: '/deere',
+    title: 'Two Years at John Deere | Zekarias Asaminew',
+    description:
+      'Two years as a part-time student software engineer at John Deere, on the Operations and Workforce teams.',
+    image: '/images/og.png',
+    type: 'article',
+  },
+  {
+    path: '/n',
+    title: 'A note from Zekarias',
+    description: 'A personal note.',
+    image: '/images/og.png',
+    type: 'website',
+    noindex: true,
+  },
   ...notes.map(noteMeta),
 ]
 
@@ -66,7 +83,7 @@ function noteMeta(note: Note): RouteMeta {
   }
 }
 
-const SITEMAP_PATHS = ['/', '/notes', ...notes.map((n) => `/notes/${n.id}`), '/blog/pact', '/ey-internship']
+const SITEMAP_PATHS = ['/', '/notes', ...notes.map((n) => `/notes/${n.id}`), '/blog/pact', '/ey-internship', '/deere']
 
 const escapeAttr = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
@@ -89,6 +106,11 @@ function withRouteMeta(html: string, meta: RouteMeta): string {
   out = setAttr(out, '<meta name="twitter:description"', 'content', description)
   out = setAttr(out, '<meta name="twitter:image"', 'content', image)
   out = setAttr(out, '<link rel="canonical"', 'href', url)
+  if (meta.noindex) {
+    out = out
+      .replace(/\s*<link rel="canonical"[^>]*>/, '')
+      .replace('</head>', '  <meta name="robots" content="noindex, nofollow" />\n  </head>')
+  }
   return stripPersonJsonLd(out)
 }
 
@@ -113,6 +135,7 @@ ${urls}
 const ROBOTS = `User-agent: *
 Disallow: /api/
 Disallow: /r/
+Disallow: /n/
 
 Sitemap: ${SITE}/sitemap.xml
 `
