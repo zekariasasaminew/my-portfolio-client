@@ -78,7 +78,8 @@ export function monthLabels(days: Day[]): { week: number; label: string }[] {
       label: new Date(day.date).toLocaleDateString("en-US", { month: "short", timeZone: "UTC" }),
     });
   }
-  return labels.filter((label, i) => i === labels.length - 1 || labels[i + 1].week - label.week >= 3);
+  const weeks = days[days.length - 1].week + 1;
+  return labels.filter((label, i) => (labels[i + 1]?.week ?? weeks) - label.week >= 3);
 }
 
 export const formatDay = (ms: number) =>
