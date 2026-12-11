@@ -36,24 +36,12 @@ const people: string[] = [
 ];
 
 const DeereFarewell = () => {
-  const { accent, proseSx } = useFarewellStyles();
+  const { proseSx } = useFarewellStyles();
   const paragraphSx = { ...proseSx, mb: 2.5 };
 
   return (
     <FarewellLayout>
       <Box component="section" sx={{ mb: { xs: 5, md: 7 } }}>
-        <Typography
-          sx={{
-            fontFamily: "monospace",
-            fontSize: "0.78rem",
-            letterSpacing: "0.06em",
-            textTransform: "uppercase",
-            color: accent,
-            mb: 1.5,
-          }}
-        >
-          Software Engineering · Operations & Workforce · 2024–2026
-        </Typography>
         <Typography
           component="h1"
           variant="h4"
@@ -65,7 +53,7 @@ const DeereFarewell = () => {
             mb: 3,
           }}
         >
-          Two Years at John Deere
+          My Time at John Deere
         </Typography>
         <Typography component="p" variant="body1" sx={paragraphSx}>
           I joined John Deere as a part-time student software engineer while

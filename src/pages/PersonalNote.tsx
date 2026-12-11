@@ -215,7 +215,7 @@ const PersonalNote = () => {
             minHeight: 44,
           }}
         >
-          Two Years at John Deere
+          My Time at John Deere
         </Link>
         <ContactBlock />
       </Box>

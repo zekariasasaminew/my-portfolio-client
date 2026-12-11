@@ -2,19 +2,50 @@ import { Box, Typography, Divider, useTheme } from "@mui/material";
 import { motion } from "framer-motion";
 import Navbar from "../components/Navbar";
 
-const engagements: string[] = [
-  "Wrote a JavaScript automation for a certificate-processing workflow. It carried a real chunk of the 70,000+ certificates processed during a 4-day cutover",
-  "Designed a product-taxonomy classification agent in EY's internal agent studio, then wrote the architecture doc for a custom agent when it hit a ceiling",
-  "Used AI tools to speed through reconciling client spreadsheets against internal analyses on an indirect-tax project",
-  "Contributed system-design documentation for a multi-country e-invoicing rollout on SAP S/4HANA: process-flow diagrams, country-specific logic",
-  "Merged and translated a 50-state Vertex taxability matrix into structured, plain-English taxability logic",
+const projects: { title: string; paragraphs: string[] }[] = [
+  {
+    title: "Certificate Processing Automation",
+    paragraphs: [
+      "One of my first projects involved a large certificate-processing cutover. Our team was working through more than 70,000 certificates over four days, and I wrote a JavaScript automation to help process a portion of them.",
+      "It was a good introduction to working on something where deadlines, accuracy, and volume all mattered. Even relatively simple automation could save a significant amount of manual work.",
+    ],
+  },
+  {
+    title: "AI Agent Development",
+    paragraphs: [
+      "I designed and built a product-taxonomy classification agent using EY's internal AI agent development platform. The goal was to automate part of the product classification process. I experimented with the platform, worked through its limitations, and eventually documented an architecture for a custom-built agent that could support more advanced functionality.",
+      "This was probably one of my favorite projects because it aligned closely with my interests in AI engineering and agent-based systems.",
+    ],
+  },
+  {
+    title: "Indirect Tax Analysis",
+    paragraphs: [
+      "I also worked on reconciling client spreadsheets with internal tax analyses. A lot of the work involved understanding how different datasets were structured, identifying inconsistencies, and figuring out where AI tools could help speed up repetitive comparisons.",
+      "It gave me a better appreciation for how much context matters when working with financial and tax data.",
+    ],
+  },
+  {
+    title: "SAP S/4HANA E-Invoicing",
+    paragraphs: [
+      "I contributed to system design documentation for a multi-country e-invoicing implementation involving SAP S/4HANA. My work included documenting process flows and country-specific requirements.",
+      "This was an opportunity to see how large enterprise systems are designed around different business processes and regulatory requirements.",
+    ],
+  },
+  {
+    title: "Vertex Taxability Matrix",
+    paragraphs: [
+      "Another project involved consolidating a 50-state taxability matrix from Vertex and translating the information into structured, plain-English taxability rules.",
+      "What initially looked like a spreadsheet exercise turned out to involve quite a bit of interpretation and attention to detail. It was interesting seeing how much complexity exists behind determining whether a product or service is taxable in a particular state.",
+    ],
+  },
 ];
 
-const reflectionParagraphs: string[] = [
-  "If I'm honest, the most useful thing I brought to any of these projects wasn't a script or a shortcut. It was asking a good question early, before touching anything. I walked in underestimating how much depth tax actually has, and by the end of the summer I'd gotten a lot better at pausing before I automated something, because the fastest way to build the wrong tool is to skip the part where you ask what the work is even for.",
-  "Getting trusted with real client work, even small slices of it, changed how I read requirements and how carefully I reviewed my own output before sending anything along. There's an actual client on the other end of what you're doing, and that changes ownership completely. I caught myself double-checking things I probably would have glossed over in a school project.",
-  "Every real win I had with AI started the same way: I noticed a manual pattern first, and only then went looking for the right tool, whether that ended up being a script, an agent, or honestly just a better Excel formula. AI never did the thinking part for me. What it did was handle the repeating, but only after I'd already figured out what was worth repeating.",
-  "Explaining my logic to a reviewer, walking someone through a design doc, even just writing a clear Teams message, mattered just as much as the work behind it. I got better at saying what I meant the first time around, mostly because I learned the alternative was always a longer, more annoying conversation later.",
+const lookingBack: string[] = [
+  "Before this internship, most of my experience had been in traditional software development. I was used to working with codebases, debugging applications, and building features. At EY, I got to approach problems from a different perspective. Sometimes the best solution was a JavaScript script. Other times it was an AI agent, an Excel formula, or simply reorganizing information so someone could work with it more easily.",
+  "I also learned that understanding the business problem is just as important as knowing how to implement a solution. Tax was completely new to me, and there were plenty of times when I had to ask questions before I could even begin working on something. I got more comfortable doing that throughout the summer.",
+  "The consulting side was another adjustment. I had to think more carefully about how I documented my work, explained technical decisions, and communicated progress to people with different backgrounds.",
+  "I particularly enjoyed getting to work on AI-related projects. Building an agent was one thing, but figuring out whether it could reliably handle a real business workflow was a much more interesting challenge.",
+  "Overall, the internship gave me a better understanding of how software engineering, AI, and business processes come together in practice.",
 ];
 
 const EYInternship = () => {
@@ -105,20 +136,7 @@ const EYInternship = () => {
       <Navbar />
 
       <Box sx={{ maxWidth: "800px", mx: "auto" }}>
-      {/* Hero */}
       <Box component="section" sx={{ mb: { xs: 5, md: 7 } }}>
-        <Typography
-          sx={{
-            fontFamily: "monospace",
-            fontSize: "0.78rem",
-            letterSpacing: "0.06em",
-            textTransform: "uppercase",
-            color: accent,
-            mb: 1.5,
-          }}
-        >
-          Tax Technology &amp; Transformation · Chicago · Summer
-        </Typography>
         <Typography
           component="h1"
           variant="h4"
@@ -130,91 +148,70 @@ const EYInternship = () => {
             mb: 3,
           }}
         >
-          Eight Weeks at EY
+          My Summer at EY
         </Typography>
-        <Typography component="div" variant="body1" sx={proseSx}>
-          Spent eight weeks in Chicago this summer on EY's Tax Technology and
-          Transformation team, indirect tax side. Went in wondering if there
-          was any real overlap between software and tax work. Turned out
-          there was: a cutover I automated with a script, a taxability matrix
-          with way more nuance than a spreadsheet lets on, and an AI agent
-          built from scratch.
+        <Typography component="p" variant="body1" sx={{ ...proseSx, mb: 2.5 }}>
+          I spent the summer of 2026 interning with EY's Tax Technology and
+          Transformation (TTT) team in Chicago, primarily working on indirect
+          tax projects.
+        </Typography>
+        <Typography component="p" variant="body1" sx={{ ...proseSx, mb: 2.5 }}>
+          Coming from a software engineering background, I wasn't entirely
+          sure what to expect from tax technology. I knew I'd be writing code
+          and working with data, but I didn't realize how much engineering
+          went into the systems and processes behind tax operations.
+        </Typography>
+        <Typography component="p" variant="body1" sx={proseSx}>
+          Over eight weeks, I worked on everything from JavaScript automation
+          and AI agents to taxability analysis and SAP implementation
+          documentation. It was a different environment from what I was used
+          to, and I got to learn quite a bit about how technology is applied
+          in consulting.
         </Typography>
 
         {photo({
           src: "/images/ey/training-week-dinner.jpg",
           alt: "A group of interns at a dinner table during first week training, before the internship officially began.",
           caption:
-            "Some of us during first week training, before the internship had even officially started.",
+            "Some of us during our first week of training.",
           orientation: "landscape",
         })}
       </Box>
 
       {sectionDivider}
 
-      {/* What I actually worked on */}
       <Box component="section" sx={{ mb: { xs: 5, md: 7 } }}>
-        <Typography component="h2" variant="h5" sx={{ fontWeight: 600, mb: 1 }}>
-          What I Actually Worked On
+        <Typography component="h2" variant="h5" sx={{ fontWeight: 600, mb: 3 }}>
+          What I Worked On
         </Typography>
-        <Typography
-          component="p"
-          variant="body1"
-          sx={{ ...proseSx, mb: 3, color: theme.palette.text.secondary }}
-        >
-          Five threads, one throughline: less manual work, more time for the
-          parts of tax that actually need a human.
+        <Typography component="p" variant="body1" sx={{ ...proseSx, mb: 4 }}>
+          I got to contribute to several projects throughout the summer, each
+          involving a different set of tools and problems.
         </Typography>
 
-        <Box
-          component="ul"
-          sx={{
-            ...proseSx,
-            m: 0,
-            pl: 3,
-            display: "flex",
-            flexDirection: "column",
-            gap: 1.5,
-          }}
-        >
-          {engagements.map((engagement) => (
-            <Typography key={engagement} component="li" variant="body1" sx={proseSx}>
-              {engagement}
+        {projects.map((project) => (
+          <Box key={project.title} sx={{ mb: 4 }}>
+            <Typography component="h3" variant="h6" sx={{ fontWeight: 600, mb: 1.5 }}>
+              {project.title}
             </Typography>
-          ))}
-        </Box>
-
-        <Typography component="p" variant="body1" sx={{ ...proseSx, mt: 4 }}>
-          Different clients, different formats, but it kept coming back to
-          the same question every time: where's a person doing something a
-          machine could do faster, so that person can go spend their time on
-          something a machine can't. Excel, JavaScript, an agent built from
-          scratch, didn't matter. That was the actual job.
-        </Typography>
+            {project.paragraphs.map((paragraph) => (
+              <Typography key={paragraph} component="p" variant="body1" sx={{ ...proseSx, mb: 2 }}>
+                {paragraph}
+              </Typography>
+            ))}
+          </Box>
+        ))}
       </Box>
 
       {sectionDivider}
 
-      {/* Reflection */}
       <Box component="section" sx={{ mb: { xs: 5, md: 7 } }}>
-        <Typography component="h2" variant="h5" sx={{ fontWeight: 600, mb: 1 }}>
-          What the Summer Taught Me
-        </Typography>
-        <Typography
-          component="p"
-          variant="body1"
-          sx={{ ...proseSx, mb: 3, color: theme.palette.text.secondary }}
-        >
-          A few things I didn't fully believe until I lived them.
+        <Typography component="h2" variant="h5" sx={{ fontWeight: 600, mb: 3 }}>
+          Looking Back
         </Typography>
 
-        {reflectionParagraphs.map((paragraph, index) => (
-          <Typography
-            key={index}
-            component="p"
-            variant="body1"
-            sx={{ ...proseSx, mb: 2.5 }}
-          >
+        {lookingBack.map((paragraph) => (
+          <Typography key={paragraph} component="p" variant="body1" sx={{ ...proseSx, mb: 2.5 }}>
             {paragraph}
           </Typography>
         ))}
@@ -223,63 +220,53 @@ const EYInternship = () => {
           src: "/images/ey/intern-celebration-schools.jpg",
           alt: "Specialty Tax interns lined up at the all-intern celebration, each wearing merch from their own school.",
           caption:
-            "Specialty Tax interns at the all-intern celebration, repping our schools.",
+            "Specialty Tax interns at the all-intern celebration, representing our schools.",
           orientation: "portrait",
         })}
       </Box>
 
       {sectionDivider}
 
-      {/* People */}
       <Box component="section" sx={{ mb: { xs: 5, md: 7 } }}>
-        <Typography component="h2" variant="h5" sx={{ fontWeight: 600, mb: 1 }}>
-          People I'm Grateful For
-        </Typography>
-        <Typography
-          component="p"
-          variant="body1"
-          sx={{ ...proseSx, mb: 4, color: theme.palette.text.secondary }}
-        >
-          This is the part of the summer I'll remember longest.
+        <Typography component="h2" variant="h5" sx={{ fontWeight: 600, mb: 3 }}>
+          The People
         </Typography>
 
         {photo({
           src: "/images/ey/ttt-team-dinner.jpg",
           alt: "The TTT team at a dinner in Chicago.",
           caption:
-            "The TTT team at a Chicago dinner, on the night the air quality hit 500 from the Canadian wildfire smoke.",
+            "Dinner with the Chicago TTT team.",
           orientation: "landscape",
         })}
 
         <Typography component="p" variant="body1" sx={{ ...proseSx, mb: 2.5 }}>
-          Worked with a genuinely good team this summer, people who
-          onboarded me, reviewed my work, answered questions I probably
-          should've already known the answer to, and made room for a summer
-          intern without making it a whole thing. That mattered more than any
-          single project did.
+          One of the best parts of the summer was getting to know the people I
+          worked with. I was fortunate to have teammates who took the time to
+          explain things, answer my questions, review my work, and help me
+          understand an industry I knew very little about when I started.
         </Typography>
         <Typography component="p" variant="body1" sx={proseSx}>
-          Same goes for the other interns: training week, the cutover
-          weekend, the group chats that kept everyone sane along the way.
-          Good group to go through the summer with.
+          I also met a great group of fellow interns. Between training,
+          working on projects, exploring Chicago, and hanging out after work,
+          we made some really good memories.
         </Typography>
 
         {photo({
           src: "/images/ey/ticket-to-ride.jpg",
           alt: "A few interns playing Ticket to Ride around a table.",
-          caption: "Mid-game of Ticket to Ride with a few fellow interns.",
+          caption: "A game of Ticket to Ride with fellow interns.",
           orientation: "portrait",
         })}
       </Box>
 
       {sectionDivider}
 
-      {/* Closing */}
       <Box component="section" sx={{ mb: { xs: 5, md: 6 } }}>
         {photo({
           src: "/images/ey/cassie-last-day.jpg",
           alt: "Zekarias and a co-intern smiling together on their last day working together.",
-          caption: "With a co-intern, on our last day working together.",
+          caption: "Last day working together.",
           orientation: "portrait",
         })}
         <Typography
@@ -291,32 +278,9 @@ const EYInternship = () => {
             fontWeight: 500,
           }}
         >
-          Eight weeks on paper. Longer than that in practice. If you're
-          reading this and we worked together this summer, thanks. Hope our
-          paths cross again.
-        </Typography>
-      </Box>
-
-      {/* Footer */}
-      <Box
-        component="footer"
-        sx={{
-          pt: 3,
-          borderTop: `1px solid ${theme.palette.text.primary}`,
-          borderTopColor:
-            theme.palette.mode === "dark"
-              ? "rgba(255,255,255,0.08)"
-              : "rgba(0,0,0,0.08)",
-        }}
-      >
-        <Typography
-          component="p"
-          variant="body2"
-          sx={{ color: theme.palette.text.secondary, opacity: 0.85 }}
-        >
-          About this page: written in the first person after my last day.
-          Every client is anonymized: no logos, no forms, no screenshots,
-          just what the summer actually felt like.
+          Eight weeks went by quickly. I'm grateful for the experience, the
+          people I met, and everything I got to work on. To everyone who made
+          the summer memorable, thank you. Hope we cross paths again!
         </Typography>
       </Box>
       </Box>
