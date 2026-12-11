@@ -43,16 +43,16 @@ const ROUTE_META: RouteMeta[] = [
   },
   {
     path: '/ey-internship',
-    title: 'Eight Weeks at EY | Zekarias Asaminew',
+    title: 'My Summer at EY | Zekarias Asaminew',
     description: 'My summer as a Tax Technology & Transformation intern at EY in Chicago.',
     image: '/images/og.png',
     type: 'article',
   },
   {
     path: '/deere',
-    title: 'Two Years at John Deere | Zekarias Asaminew',
+    title: 'My Time at John Deere | Zekarias Asaminew',
     description:
-      'Two years as a part-time student software engineer at John Deere, on the Operations and Workforce teams.',
+      'My time as a part-time student software engineer at John Deere, on the Operations and Workforce teams.',
     image: '/images/og.png',
     type: 'article',
   },
