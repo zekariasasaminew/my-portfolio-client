@@ -9,6 +9,7 @@ export const experiences: Experience[] = [
     endDate: "Present",
     companyUrl: "https://www.deere.com",
     logoSrc: "/images/logos/deere.svg",
+    detailLink: "/deere",
     iconType: "code",
     themeColor: {
       dark: "#4CAF50",
